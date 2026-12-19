@@ -24,34 +24,30 @@
     <!-- Top Ambient Navigation Bar -->
     <header class="top-bar">
       <div class="brand-group">
-        <div class="brand-dot" aria-hidden="true"></div>
         <div class="brand-text">
-          <span class="brand-title">ATELIER <span class="brand-accent">TV</span></span>
-          <span class="brand-sub">0-to-1 T-Commerce Concept · Independent Prototype by Ayush Dwivedi</span>
+          <span class="brand-title">Atelier <span class="brand-accent">TV</span></span>
+          <span class="brand-sub">Shopping concept</span>
         </div>
       </div>
 
       <nav class="mode-switcher" aria-label="Experience mode">
         <button id="btn-mode-ambient" class="nav-pill active focusable" data-nav="top" data-action="mode-ambient" type="button">
-          Ambient Discovery
+          Lookbooks
         </button>
         <button id="btn-mode-pause" class="nav-pill focusable" data-nav="top" data-action="mode-pause" type="button">
-          Pause-to-Shop Scene
+          Shop the scene
         </button>
       </nav>
 
-      <div class="top-actions">
-        <button id="btn-ab-toggle" class="chip-btn focusable" data-nav="top" data-action="toggle-ab" type="button" title="Toggle A/B layout variant (Key: B)">
-          <span class="chip-dot"></span>
-          <span id="ab-badge-text">EXP-01 · Variant A: Rail</span>
-        </button>
-        <button id="btn-telemetry" class="chip-btn chip-gold focusable" data-nav="top" data-action="toggle-telemetry" type="button" title="Open PM Telemetry & Psychology Overlay (Key: T)">
-          PM Telemetry <kbd>T</kbd>
-        </button>
-        <a class="chip-btn chip-ghost focusable" data-nav="top" href="./docs/PRD.md" target="_blank" rel="noopener">
-          PRD ↗
-        </a>
-      </div>
+      <details id="reviewer-tools" class="reviewer-tools">
+        <summary class="focusable">Prototype tools</summary>
+        <div class="tools-menu">
+          <button id="btn-ab-toggle" class="focusable" type="button"><span id="ab-badge-text">Layout A: Product list</span></button>
+          <button id="btn-telemetry" class="focusable" type="button">Session analytics</button>
+          <button id="btn-remote-toggle" class="focusable" type="button" aria-pressed="false">Show TV remote</button>
+          <a class="focusable" href="./docs/PRD.md" target="_blank" rel="noopener">Read product requirements</a>
+        </div>
+      </details>
     </header>
 
     <!-- ============================================================ -->
@@ -63,19 +59,18 @@
         <!-- Context-aware US Persona / Weather Pills -->
         <div class="persona-row" role="tablist" aria-label="US city and weather context">
           <button class="persona-pill active focusable" data-nav="persona" data-look="0" role="tab" aria-selected="true" type="button">
-            NYC · 54°F Rainy · Minimalist
+            New York
           </button>
           <button class="persona-pill focusable" data-nav="persona" data-look="1" role="tab" aria-selected="false" type="button">
-            LA · 76°F Golden Hour · Quiet Luxury
+            Los Angeles
           </button>
           <button class="persona-pill focusable" data-nav="persona" data-look="2" role="tab" aria-selected="false" type="button">
-            Austin · 68°F Evening · Streetwear
+            Austin
           </button>
         </div>
 
         <div class="look-eyebrow">
-          <span class="live-tag">AI Ambient Curator</span>
-          <span id="look-counter" class="look-counter">LOOK 01 / 03</span>
+          <span id="look-counter" class="look-counter">Look 01 / 03</span>
         </div>
 
         <h1 id="look-title" class="look-title">SoHo Rainproof Tailoring</h1>
@@ -86,13 +81,13 @@
         <!-- Primary Action Row -->
         <div class="cta-row">
           <button id="btn-shop-look" class="btn-primary focusable" data-nav="cta" data-action="open-drawer" type="button">
-            Shop This Look <kbd>Enter</kbd>
+            Shop this look
           </button>
           <button id="btn-budget-swap" class="btn-secondary focusable" data-nav="cta" data-action="toggle-budget" type="button">
-            <span id="budget-btn-label">Swap: Accessible Budget</span>
+            <span id="budget-btn-label">View under $150</span>
           </button>
           <button id="btn-next-look" class="btn-icon focusable" data-nav="cta" data-action="next-look" type="button" aria-label="Next look">
-            Next Look <kbd>→</kbd>
+            Next look
           </button>
         </div>
 
@@ -107,8 +102,7 @@
         </div>
 
         <div class="ergo-footnote">
-          <span id="tier-indicator" class="tier-pill">Curated Tier: Designer / Premium</span>
-          <span>Hick's Law cap: max 4 pieces per screen · Zero search-bar typing</span>
+          <span id="tier-indicator" class="tier-pill">Designer selection</span>
         </div>
       </section>
     </main>
@@ -125,7 +119,7 @@
       <!-- Focused Item Preview Card (bottom-right above scrubber) -->
       <aside id="pause-preview-card" class="pause-preview-card" aria-live="polite">
         <div class="pause-card-top">
-          <span class="ai-cv-badge">AI Vision · 96% match</span>
+          <span class="ai-cv-badge">Scene wardrobe</span>
           <button id="btn-pause-match-toggle" class="mini-toggle focusable" data-nav="pause-ui" data-action="toggle-budget" type="button">
             Exact Match
           </button>
@@ -359,7 +353,7 @@
     <!-- ============================================================ -->
     <!-- COMPACT ON-SCREEN MINI TV REMOTE (FOR DESKTOP REVIEWERS)     -->
     <!-- ============================================================ -->
-    <div id="mini-remote" class="mini-remote" aria-label="On-screen TV remote control">
+    <div id="mini-remote" class="mini-remote hidden" aria-label="On-screen TV remote control">
       <div class="remote-label">TV Remote</div>
       <div class="dpad">
         <button class="dpad-btn dpad-up" data-remote="ArrowUp" type="button" aria-label="Up">▲</button>

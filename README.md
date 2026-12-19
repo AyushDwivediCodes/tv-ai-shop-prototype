@@ -15,9 +15,9 @@ This project pairs a **full 0-to-1 Product Requirements Document** with a **work
 ## Key Prototype Features
 1. **Ambient Discovery Mode (Idle TV):** Context-aware US editorial lookbooks (`NYC · 54°F Rainy`, `LA · 76°F Golden Hour`, `Austin · 68°F Evening`) with one-line AI stylist rationales and capped 3–4 hero items per look.
 2. **Pause-to-Shop Entertainment Mode ("Shop the Scene"):** Simulated paused streaming drama with **4 interactive AI garment hotspots** (Camel Wool Overcoat, Silk-Blend Knit, Leather Tote, Brushed Steel Watch) and instant toggling between **Exact Match** and **AI Similar Under $120**.
-3. **10-Foot D-Pad Remote Engine:** Full keyboard navigation (`Arrow` keys, `Enter`, `Escape`) with high-contrast glowing TV focus rings—plus an on-screen clickable **Mini TV Remote** for desktop reviewers.
+3. **10-Foot D-Pad Navigation:** Use the arrow keys, Enter and Escape. An optional on-screen remote is available under Prototype tools.
 4. **Zero-Friction Cross-Device Handoff:** Solves remote typing via a **QR + 4-digit pairing code modal** with an interactive *"Simulate Phone Scan & Reserve"* flow confirming conversion.
-5. **Live PM Telemetry & A/B Variant Inspector (`T` key):** Tracks real-time session funnel events (*Impressions → Dwell >3s → Looks Opened → Budget/AI Swaps → QR Handoffs*) and lets reviewers toggle **Variant A (Multi-Card Rail)** vs. **Variant B (Single-Hero Editorial)** live.
+5. **Session analytics:** Prototype tools show local session events and let reviewers switch between a product list and a featured piece. Analytics are for demonstration and do not represent real customers.
 
 ## TV Remote Keyboard Shortcuts
 | Key | Action |

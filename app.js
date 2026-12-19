@@ -296,15 +296,15 @@
       pill.setAttribute("aria-selected", String(active));
     });
 
-    lookCounter.textContent = `LOOK 0${state.lookIndex + 1} / 0${LOOKS.length}`;
+    lookCounter.textContent = `Look 0${state.lookIndex + 1} / 0${LOOKS.length}`;
     lookTitle.textContent = look.title;
     lookRationale.textContent = look.rationale;
 
     const isBudget = state.budgetTier === "budget";
-    budgetBtnLabel.textContent = isBudget ? "Swap: Designer Tier" : "Swap: Accessible Budget";
+    budgetBtnLabel.textContent = isBudget ? "View designer pieces" : "View under $150";
     tierIndicator.textContent = isBudget
-      ? "Curated Tier: Accessible (< $150 avg)"
-      : "Curated Tier: Designer / Premium";
+      ? "Under $150 selection"
+      : "Designer selection";
 
     // Variant A: Multi-card rail (3–4 hero pieces)
     ambientRail.innerHTML = look.items
@@ -333,7 +333,7 @@
       </div>
       <h2 class="hero-card-name">${hd.name}</h2>
       <p class="hero-card-desc">
-        Variant B reduces ambient visual density from 4 cards to 1 focal piece to test lower cognitive load and faster time-to-first-click.
+        See the featured piece or open the look to browse the rest of the outfit.
       </p>
       <div class="hero-card-row">
         <div>
@@ -394,7 +394,7 @@
     pauseItemName.textContent = sd.name;
     pauseItemMeta.textContent = `${sd.brand} · ${sd.fit}`;
     pauseItemPrice.textContent = fmtUSD(sd.price);
-    btnPauseMatchToggle.textContent = isBudget ? "AI Similar < $120 ✓" : "Exact Match";
+    btnPauseMatchToggle.textContent = isBudget ? "View exact match" : "View under $150";
   }
 
   function renderDrawer() {
@@ -468,7 +468,7 @@
     document.body.classList.toggle("variant-a", state.abVariant === "A");
     document.body.classList.toggle("variant-b", state.abVariant === "B");
     abBadgeText.textContent =
-      state.abVariant === "A" ? "EXP-01 · Variant A: Rail" : "EXP-01 · Variant B: Hero";
+      state.abVariant === "A" ? "Layout A: Product list" : "Layout B: Featured piece";
     $("#ab-opt-a").classList.toggle("active", state.abVariant === "A");
     $("#ab-opt-b").classList.toggle("active", state.abVariant === "B");
   }
@@ -715,6 +715,19 @@
     btnModePause.addEventListener("click", () => setMode("pause"));
     btnAbToggle.addEventListener("click", () => setAB(state.abVariant === "A" ? "B" : "A"));
     $("#btn-telemetry").addEventListener("click", toggleTelemetry);
+    const tools = $("#reviewer-tools");
+    $("#btn-remote-toggle").addEventListener("click", () => {
+      const remote = $("#mini-remote");
+      const visible = remote.classList.toggle("hidden") === false;
+      $("#btn-remote-toggle").textContent = visible ? "Hide TV remote" : "Show TV remote";
+      $("#btn-remote-toggle").setAttribute("aria-pressed", String(visible));
+    });
+    tools.addEventListener("click", (event) => {
+      if (event.target.closest("button, a")) tools.open = false;
+    });
+    document.addEventListener("click", (event) => {
+      if (!tools.contains(event.target)) tools.open = false;
+    });
     $("#btn-close-telemetry").addEventListener("click", toggleTelemetry);
     $("#ab-opt-a").addEventListener("click", () => setAB("A"));
     $("#ab-opt-b").addEventListener("click", () => setAB("B"));
@@ -754,7 +767,8 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) {
+      if (e.key === "Enter" && document.activeElement !== document.body) return;
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
         e.preventDefault();
       }
       handleKeyAction(e.key);
