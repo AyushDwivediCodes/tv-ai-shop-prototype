@@ -1584,3 +1584,13 @@ html, body { height: auto; min-height: 100%; overflow: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+@media (min-width: 761px) {
+  .mode-pause .bg-layer { right: auto; bottom: 100px; width: 64%; }
+  .mode-pause .hotspot-layer { right: auto; bottom: 100px; width: 64%; }
+  .mode-pause .hotspot { padding: 3px; border-radius: 50%; }
+  .mode-pause .hotspot-label { display: none; }
+  .mode-pause .hotspot-pulse { width: 32px; height: 32px; font-size: .85rem; }
+  .mode-pause .pause-preview-card { right: 3%; bottom: 116px; width: 30%; }
+  .mode-pause .scrubber-bar { position: absolute; bottom: 16px; left: 3%; right: 3%; }
+}
