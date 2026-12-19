@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Foot AI TV Shopping Prototype — 0-to-1 T-Commerce Concept</title>
+  <meta name="description" content="Independent 0-to-1 Product Management prototype exploring AI shopping on US Connected TVs: ambient editorial discovery, pause-to-shop hotspots, D-pad remote ergonomics, QR mobile checkout handoff, and live PM telemetry." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="variant-a">
+  <!-- Full-bleed 10-Foot TV Stage -->
+  <div id="tv-stage" class="tv-stage" role="application" aria-label="10-Foot AI TV Shopping Prototype">
+    <!-- Dynamic Background Visual Layer -->
+    <div id="bg-layer" class="bg-layer" aria-hidden="true">
+      <img id="bg-image" class="bg-image" src="./assets/look-nyc.jpg" alt="" />
+      <div class="bg-vignette"></div>
+      <div class="bg-gradient-right"></div>
+      <div class="bg-gradient-bottom"></div>
+    </div>
+
+    <!-- Top Ambient Navigation Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-dot" aria-hidden="true"></div>
+        <div class="brand-text">
+          <span class="brand-title">ATELIER <span class="brand-accent">TV</span></span>
+          <span class="brand-sub">0-to-1 T-Commerce Concept · Independent Prototype by Ayush Dwivedi</span>
+        </div>
+      </div>
+
+      <nav class="mode-switcher" aria-label="Experience mode">
+        <button id="btn-mode-ambient" class="nav-pill active focusable" data-nav="top" data-action="mode-ambient" type="button">
+          Ambient Discovery
+        </button>
+        <button id="btn-mode-pause" class="nav-pill focusable" data-nav="top" data-action="mode-pause" type="button">
+          Pause-to-Shop Scene
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="btn-ab-toggle" class="chip-btn focusable" data-nav="top" data-action="toggle-ab" type="button" title="Toggle A/B layout variant (Key: B)">
+          <span class="chip-dot"></span>
+          <span id="ab-badge-text">EXP-01 · Variant A: Rail</span>
+        </button>
+        <button id="btn-telemetry" class="chip-btn chip-gold focusable" data-nav="top" data-action="toggle-telemetry" type="button" title="Open PM Telemetry & Psychology Overlay (Key: T)">
+          PM Telemetry <kbd>T</kbd>
+        </button>
+        <a class="chip-btn chip-ghost focusable" data-nav="top" href="./docs/PRD.md" target="_blank" rel="noopener">
+          PRD ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- MODE 1: AMBIENT DISCOVERY (IDLE TV)                          -->
+    <!-- ============================================================ -->
+    <main id="view-ambient" class="view view-ambient active" aria-label="Ambient Discovery Mode">
+      <!-- Right-third editorial panel positioned in negative space -->
+      <section class="ambient-panel">
+        <!-- Context-aware US Persona / Weather Pills -->
+        <div class="persona-row" role="tablist" aria-label="US city and weather context">
+          <button class="persona-pill active focusable" data-nav="persona" data-look="0" role="tab" aria-selected="true" type="button">
+            NYC · 54°F Rainy · Minimalist
+          </button>
+          <button class="persona-pill focusable" data-nav="persona" data-look="1" role="tab" aria-selected="false" type="button">
+            LA · 76°F Golden Hour · Quiet Luxury
+          </button>
+          <button class="persona-pill focusable" data-nav="persona" data-look="2" role="tab" aria-selected="false" type="button">
+            Austin · 68°F Evening · Streetwear
+          </button>
+        </div>
+
+        <div class="look-eyebrow">
+          <span class="live-tag">AI Ambient Curator</span>
+          <span id="look-counter" class="look-counter">LOOK 01 / 03</span>
+        </div>
+
+        <h1 id="look-title" class="look-title">SoHo Rainproof Tailoring</h1>
+        <p id="look-rationale" class="look-rationale">
+          Curated for rainy Manhattan mornings · Waterproof wool-blend layers matched to your city forecast and quiet-minimalist mood.
+        </p>
+
+        <!-- Primary Action Row -->
+        <div class="cta-row">
+          <button id="btn-shop-look" class="btn-primary focusable" data-nav="cta" data-action="open-drawer" type="button">
+            Shop This Look <kbd>Enter</kbd>
+          </button>
+          <button id="btn-budget-swap" class="btn-secondary focusable" data-nav="cta" data-action="toggle-budget" type="button">
+            <span id="budget-btn-label">Swap: Accessible Budget</span>
+          </button>
+          <button id="btn-next-look" class="btn-icon focusable" data-nav="cta" data-action="next-look" type="button" aria-label="Next look">
+            Next Look <kbd>→</kbd>
+          </button>
+        </div>
+
+        <!-- Variant A: Multi-Card Rail (Hick's Law: capped 3-4 hero pieces) -->
+        <div id="ambient-items-rail" class="items-rail" aria-label="Curated hero pieces">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Variant B: Single-Hero Editorial Spotlight -->
+        <div id="ambient-single-hero" class="single-hero-card" aria-label="Single hero editorial pick">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="ergo-footnote">
+          <span id="tier-indicator" class="tier-pill">Curated Tier: Designer / Premium</span>
+          <span>Hick's Law cap: max 4 pieces per screen · Zero search-bar typing</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- MODE 2: PAUSE-TO-SHOP ENTERTAINMENT ("SHOP THE SCENE")       -->
+    <!-- ============================================================ -->
+    <main id="view-pause" class="view view-pause" aria-label="Pause-to-Shop Entertainment Mode">
+      <!-- Interactive AI Computer-Vision Hotspots on the paused frame -->
+      <div id="hotspot-layer" class="hotspot-layer" aria-label="Detected garments in scene">
+        <!-- Populated dynamically with exact coordinates for scene-pause.jpg -->
+      </div>
+
+      <!-- Focused Item Preview Card (bottom-right above scrubber) -->
+      <aside id="pause-preview-card" class="pause-preview-card" aria-live="polite">
+        <div class="pause-card-top">
+          <span class="ai-cv-badge">AI Vision · 96% match</span>
+          <button id="btn-pause-match-toggle" class="mini-toggle focusable" data-nav="pause-ui" data-action="toggle-budget" type="button">
+            Exact Match
+          </button>
+        </div>
+        <h2 id="pause-item-name" class="pause-item-name">Double-Faced Camel Wool Overcoat</h2>
+        <p id="pause-item-meta" class="pause-item-meta">Max Mara · US Size M · 94% fit confidence</p>
+        <div class="pause-card-bottom">
+          <span id="pause-item-price" class="pause-item-price">$1,290</span>
+          <div class="pause-card-actions">
+            <button id="btn-pause-open-drawer" class="btn-primary btn-sm focusable" data-nav="pause-ui" data-action="open-drawer" type="button">
+              View All 4 Pieces
+            </button>
+            <button id="btn-pause-handoff" class="btn-secondary btn-sm focusable" data-nav="pause-ui" data-action="open-handoff-selected" type="button">
+              Send to Phone
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Realistic Prestige Streaming Scrubber Bar -->
+      <div class="scrubber-bar" aria-label="Paused streaming playback bar">
+        <div class="scrubber-info">
+          <span class="paused-pill">❚❚ PAUSED</span>
+          <span class="show-title"><strong>AFTER HOURS</strong> · S2 E04 · “Glass &amp; Amber”</span>
+          <span class="scrubber-hint">2s grace delay active · Press <kbd>Esc</kbd> or <kbd>M</kbd> to return to Ambient</span>
+        </div>
+        <div class="scrubber-track">
+          <div class="scrubber-fill" style="width: 50.6%;"></div>
+          <div class="scrubber-knob" style="left: 50.6%;"></div>
+        </div>
+        <div class="scrubber-times">
+          <span>00:24:18</span>
+          <span>4 detected looks · Click or D-pad to inspect</span>
+          <span>00:48:00</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- RIGHT-SIDE SHOP-THE-LOOK DRAWER                              -->
+    <!-- ============================================================ -->
+    <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+    <aside id="shop-drawer" class="shop-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <span id="drawer-eyebrow" class="drawer-eyebrow">Shop This Look</span>
+          <h2 id="drawer-title" class="drawer-title">SoHo Rainproof Tailoring</h2>
+        </div>
+        <button id="btn-close-drawer" class="icon-close focusable" data-nav="drawer" data-action="close-drawer" type="button" aria-label="Close drawer">
+          ✕
+        </button>
+      </div>
+
+      <div class="drawer-controls">
+        <button id="drawer-budget-toggle" class="segmented-toggle focusable" data-nav="drawer" data-action="toggle-budget" type="button">
+          <span class="seg-opt" data-tier="designer">Designer / Exact</span>
+          <span class="seg-opt" data-tier="budget">Accessible &lt; $150</span>
+        </button>
+        <p class="drawer-psych-note">AI fit profile synced privately via companion app (hidden from idle screen).</p>
+      </div>
+
+      <div id="drawer-items-list" class="drawer-items-list">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-total-row">
+          <span id="drawer-total-label">Full Look Total (4 items)</span>
+          <strong id="drawer-total-price">$0</strong>
+        </div>
+        <button id="btn-drawer-checkout" class="btn-primary btn-full focusable" data-nav="drawer" data-action="open-handoff-look" type="button">
+          Send Full Look to Phone · Instant Checkout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ============================================================ -->
+    <!-- CROSS-DEVICE QR CHECKOUT HANDOFF MODAL                       -->
+    <!-- ============================================================ -->
+    <div id="handoff-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="handoff-title">
+      <div class="modal-card">
+        <button id="btn-close-handoff" class="icon-close modal-close focusable" data-nav="modal" data-action="close-handoff" type="button" aria-label="Close handoff modal">
+          ✕
+        </button>
+
+        <div class="modal-grid">
+          <div class="qr-panel">
+            <!-- Crisp inline SVG QR Code (zero external image dependencies) -->
+            <div class="qr-frame" aria-label="Simulated scannable QR code">
+              <svg viewBox="0 0 120 120" width="164" height="164" role="img" aria-label="QR code for mobile checkout handoff">
+                <rect width="120" height="120" fill="#FFFFFF" rx="6" />
+                <!-- Top-left finder -->
+                <rect x="8" y="8" width="28" height="28" fill="#080A0F" rx="2" />
+                <rect x="13" y="13" width="18" height="18" fill="#FFFFFF" rx="1" />
+                <rect x="17" y="17" width="10" height="10" fill="#080A0F" />
+                <!-- Top-right finder -->
+                <rect x="84" y="8" width="28" height="28" fill="#080A0F" rx="2" />
+                <rect x="89" y="13" width="18" height="18" fill="#FFFFFF" rx="1" />
+                <rect x="93" y="17" width="10" height="10" fill="#080A0F" />
+                <!-- Bottom-left finder -->
+                <rect x="8" y="84" width="28" height="28" fill="#080A0F" rx="2" />
+                <rect x="13" y="89" width="18" height="18" fill="#FFFFFF" rx="1" />
+                <rect x="17" y="93" width="10" height="10" fill="#080A0F" />
+                <!-- Deterministic crisp data modules -->
+                <g fill="#080A0F">
+                  <rect x="44" y="10" width="6" height="6"/><rect x="56" y="10" width="6" height="6"/><rect x="68" y="10" width="6" height="6"/>
+                  <rect x="50" y="18" width="6" height="6"/><rect x="62" y="18" width="6" height="6"/><rect x="74" y="18" width="6" height="6"/>
+                  <rect x="44" y="26" width="6" height="6"/><rect x="68" y="26" width="6" height="6"/>
+                  <rect x="10" y="44" width="6" height="6"/><rect x="22" y="44" width="6" height="6"/><rect x="38" y="44" width="6" height="6"/><rect x="50" y="44" width="6" height="6"/><rect x="70" y="44" width="6" height="6"/><rect x="84" y="44" width="6" height="6"/><rect x="102" y="44" width="6" height="6"/>
+                  <rect x="16" y="52" width="6" height="6"/><rect x="32" y="52" width="6" height="6"/><rect x="56" y="52" width="6" height="6"/><rect x="62" y="52" width="6" height="6"/><rect x="76" y="52" width="6" height="6"/><rect x="92" y="52" width="6" height="6"/><rect x="108" y="52" width="4" height="6"/>
+                  <rect x="10" y="60" width="6" height="6"/><rect x="26" y="60" width="6" height="6"/><rect x="44" y="60" width="6" height="6"/><rect x="68" y="60" width="6" height="6"/><rect x="84" y="60" width="6" height="6"/><rect x="98" y="60" width="6" height="6"/>
+                  <rect x="18" y="68" width="6" height="6"/><rect x="38" y="68" width="6" height="6"/><rect x="50" y="68" width="6" height="6"/><rect x="62" y="68" width="6" height="6"/><rect x="76" y="68" width="6" height="6"/><rect x="104" y="68" width="6" height="6"/>
+                  <rect x="44" y="84" width="6" height="6"/><rect x="58" y="84" width="6" height="6"/><rect x="72" y="84" width="6" height="6"/><rect x="90" y="84" width="6" height="6"/><rect x="102" y="84" width="6" height="6"/>
+                  <rect x="50" y="92" width="6" height="6"/><rect x="64" y="92" width="6" height="6"/><rect x="84" y="92" width="6" height="6"/><rect x="96" y="92" width="6" height="6"/>
+                  <rect x="44" y="100" width="6" height="6"/><rect x="58" y="100" width="6" height="6"/><rect x="74" y="100" width="6" height="6"/><rect x="88" y="100" width="6" height="6"/><rect x="104" y="100" width="6" height="6"/>
+                </g>
+                <!-- Subtle center gold mark -->
+                <rect x="52" y="52" width="16" height="16" rx="3" fill="#080A0F" />
+                <circle cx="60" cy="60" r="4.5" fill="#F5C451" />
+              </svg>
+            </div>
+            <div class="pairing-box">
+              <span class="pairing-label">TV Pairing Code</span>
+              <span id="pairing-code" class="pairing-code">4829</span>
+            </div>
+          </div>
+
+          <div class="handoff-copy">
+            <span class="live-tag">Zero-Typing Checkout Handoff</span>
+            <h2 id="handoff-title" class="handoff-title">Finish on Your Phone in 1 Tap</h2>
+            <p id="handoff-summary" class="handoff-summary">
+              Scan with your phone camera to open your pre-filled cart with Apple Pay / Shop Pay and optional AI Virtual Try-On. No password typing on your TV remote.
+            </p>
+            <div class="handoff-meta">
+              <div class="handoff-item-pill">
+                <span id="handoff-item-label">Selected: Full Look</span>
+                <strong id="handoff-item-price">$0</strong>
+              </div>
+              <span class="handoff-reserve-note">Prices &amp; inventory held for 15:00 minutes</span>
+            </div>
+            <div class="handoff-actions">
+              <button id="btn-simulate-scan" class="btn-primary focusable" data-nav="modal" data-action="simulate-scan" type="button">
+                Simulate Phone Scan &amp; Reserve
+              </button>
+              <button class="btn-secondary focusable" data-nav="modal" data-action="close-handoff" type="button">
+                Back to TV
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PM TELEMETRY & PSYCHOLOGY INSPECTOR OVERLAY (Key: T)         -->
+    <!-- ============================================================ -->
+    <aside id="telemetry-panel" class="telemetry-panel hidden" aria-label="PM Telemetry and UX Psychology Inspector">
+      <div class="telemetry-header">
+        <div>
+          <span class="telemetry-eyebrow">Live PM Inspector</span>
+          <h3 class="telemetry-title">Funnel Telemetry &amp; UX Psychology</h3>
+        </div>
+        <button id="btn-close-telemetry" class="icon-close focusable" data-nav="telemetry" data-action="toggle-telemetry" type="button" aria-label="Close telemetry panel">
+          ✕
+        </button>
+      </div>
+
+      <div class="telemetry-section">
+        <div class="section-label">Live Session Funnel (Real-Time)</div>
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <span class="metric-val" id="m-impressions">1</span>
+            <span class="metric-key">Impressions</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-val" id="m-dwell">0</span>
+            <span class="metric-key">Active Dwell &gt;3s</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-val" id="m-opened">0</span>
+            <span class="metric-key">Looks Opened</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-val" id="m-swaps">0</span>
+            <span class="metric-key">Budget/AI Swaps</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-val" id="m-qr">0</span>
+            <span class="metric-key">QR Handoffs</span>
+          </div>
+          <div class="metric-tile metric-highlight">
+            <span class="metric-val" id="m-reserved">0</span>
+            <span class="metric-key">Phone Reserved</span>
+          </div>
+        </div>
+        <div class="rate-strip">
+          <span>Engagement Rate: <strong id="m-eng-rate">0%</strong></span>
+          <span>Handoff Conv: <strong id="m-conv-rate">0%</strong></span>
+        </div>
+      </div>
+
+      <div class="telemetry-section">
+        <div class="section-label">EXP-01 · Live A/B Hypothesis Toggle</div>
+        <div class="ab-buttons">
+          <button id="ab-opt-a" class="ab-opt active" data-action="set-ab-a" type="button">
+            <strong>Variant A (Control)</strong>
+            <span>Multi-Card Rail (3–4 items)</span>
+          </button>
+          <button id="ab-opt-b" class="ab-opt" data-action="set-ab-b" type="button">
+            <strong>Variant B (Treatment)</strong>
+            <span>Single-Hero Editorial Spotlight</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="telemetry-section">
+        <div class="section-label">Applied Behavioral Psychology</div>
+        <ul class="psych-list">
+          <li><strong>Hick's Law:</strong> Strict cap of 3–4 hero items per look cuts remote decision fatigue.</li>
+          <li><strong>Zero-Typing Ergonomics:</strong> Full 5-way D-pad focus rings + QR handoff eliminate remote keyboard friction.</li>
+          <li><strong>Visual Priming:</strong> Editorial dark canvas converts idle screens without triggering ad blindness.</li>
+          <li><strong>Cross-Device Loop Closure:</strong> 15-min reservation preserves impulse across TV → Phone handoff.</li>
+        </ul>
+      </div>
+
+      <div class="telemetry-footer">
+        <a href="./docs/PRD.md" target="_blank" rel="noopener" class="prd-link">Read Full 0-to-1 PRD (Personas, Metrics, Risks) →</a>
+      </div>
+    </aside>
+
+    <!-- ============================================================ -->
+    <!-- COMPACT ON-SCREEN MINI TV REMOTE (FOR DESKTOP REVIEWERS)     -->
+    <!-- ============================================================ -->
+    <div id="mini-remote" class="mini-remote" aria-label="On-screen TV remote control">
+      <div class="remote-label">TV Remote</div>
+      <div class="dpad">
+        <button class="dpad-btn dpad-up" data-remote="ArrowUp" type="button" aria-label="Up">▲</button>
+        <button class="dpad-btn dpad-left" data-remote="ArrowLeft" type="button" aria-label="Left">◀</button>
+        <button class="dpad-btn dpad-ok" data-remote="Enter" type="button" aria-label="OK">OK</button>
+        <button class="dpad-btn dpad-right" data-remote="ArrowRight" type="button" aria-label="Right">▶</button>
+        <button class="dpad-btn dpad-down" data-remote="ArrowDown" type="button" aria-label="Down">▼</button>
+      </div>
+      <div class="remote-shortcuts">
+        <button class="rem-chip" data-remote="Escape" type="button" title="Back / Close">Back</button>
+        <button class="rem-chip" data-remote="m" type="button" title="Switch Ambient / Pause Mode">Mode</button>
+        <button class="rem-chip" data-remote="b" type="button" title="Switch A/B Variant">A/B</button>
+        <button class="rem-chip" data-remote="t" type="button" title="Toggle PM Telemetry">PM</button>
+      </div>
+    </div>
+
+    <!-- Confirmation Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
